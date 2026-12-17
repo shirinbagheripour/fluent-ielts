@@ -387,9 +387,9 @@ function wordImportPreviewMarkup(){
     </article>`;
   }).join('');
   return `<section class="word-import-preview" id="word-import-preview"><div class="word-import-preview-head"><strong>پیش‌نمایش کامنت‌های Word</strong><span class="tag">${wordImportPreview.length} کامنت · ${esc(wordImportFileName)}</span></div>
-    <div class="word-import-help">برای پر شدن خودکار فیلدها، متن کامنت در Word را با این قالب بنویس. متن انتخاب‌شده در Word به‌عنوان شکل اشتباه وارد می‌شود:
+    <div class="word-import-help">اگر کامنت را فقط به شکل صحیح می‌نویسی، نیازی به قالب خاصی نیست؛ متن کامنت مستقیماً در فیلد «شکل درست» قرار می‌گیرد. برای تفکیک نوع خطا و توضیح، می‌توانی از قالب زیر استفاده کنی. متن انتخاب‌شده در Word به‌عنوان شکل اشتباه وارد می‌شود:
       <code>Correct: I made a decision\nType: Collocation\nWhy: Use “make” with “decision”.\nExample: I made a difficult decision.</code>
-      اگر کامنت قالب مشخصی نداشته باشد، متن آن در قسمت توضیح قرار می‌گیرد و می‌توانی شکل درست را در همین پیش‌نمایش تکمیل کنی. فایل Word روی همین دستگاه خوانده می‌شود؛ خود فایل به فضای ابری ارسال نمی‌شود. فقط مواردی که وارد می‌کنی در دفترچه Fluent ذخیره و طبق تنظیمات حسابت همگام می‌شوند.</div>
+      اگر کامنت فقط شامل شکل اصلاح‌شده باشد و برچسبی مثل Correct: نداشته باشد، کل متن کامنت مستقیماً در فیلد «شکل درست» قرار می‌گیرد و فیلد توضیح خالی می‌ماند. برای افزودن توضیح، از برچسب Why: استفاده کن. فایل Word روی همین دستگاه خوانده می‌شود؛ خود فایل به فضای ابری ارسال نمی‌شود. فقط مواردی که وارد می‌کنی در دفترچه Fluent ذخیره و طبق تنظیمات حسابت همگام می‌شوند.</div>
     ${rows}
     <div class="actions"><button class="btn primary" type="button" data-action="confirm-word-import">وارد کردن موارد انتخاب‌شده</button><button class="btn" type="button" data-action="cancel-word-import">لغو واردسازی</button></div>
   </section>`;
@@ -470,13 +470,53 @@ async function readDocxZip(file){
   return {text};
 }
 function parseWordCommentFields(raw){
-  const out={correct:'',reason:'',example:'',topic:'',type:'other'};let current='reason';
-  const lines=String(raw||'').replace(/\r/g,'').split('\n');
+  const text=String(raw||'').replace(/\r/g,'').trim();
+  const out={correct:'',reason:'',example:'',topic:'',type:'other'};
+  const lines=text.split('\n');
+  const labelPattern=/^\s*(correct(?:ed)?(?:\s+form)?|correction|شکل\s+درست|درست|type|نوع|why|reason|explanation|علت|توضیح|example|مثال|topic|موضوع)\s*[:：]\s*(.*)$/i;
+  const hasRecognizedLabel=lines.some(line=>labelPattern.test(line));
+
+  // If the comment is plain text, treat it as the correction itself.
+  // The selected range in Word is the incorrect expression.
+  if(!hasRecognizedLabel){
+    out.correct=text;
+    return out;
+  }
+
+  let current='';
   for(const line of lines){
-    const m=line.match(/^\s*(correct(?:ed)?(?:\s+form)?|correction|شکل\s+درست|درست|type|نوع|why|reason|explanation|علت|توضیح|example|مثال|topic|موضوع)\s*[:：]\s*(.*)$/i);
-    if(m){const label=m[1].toLowerCase(),value=m[2].trim();if(/^(correct|corrected|correction|شکل|درست)/i.test(label)){current='correct';if(value)out.correct+=(out.correct?'\n':'')+value}else if(/^(type|نوع)/i.test(label)){current='type';if(value){const v=value.toLowerCase();if(/colloc|کالوک/.test(v))out.type='collocation';else if(/grammar|گرامر/.test(v))out.type='grammar';else if(/preposition|حرف اضافه/.test(v))out.type='preposition';else if(/article|حروف تعریف/.test(v))out.type='article';else if(/tense|زمان فعل/.test(v))out.type='tense';else if(/word\s*form|شکل واژه/.test(v))out.type='word-form';else if(/word\s*choice|انتخاب واژه/.test(v))out.type='word-choice';else if(/sentence|ساختار جمله/.test(v))out.type='sentence';else out.type='other'}}else if(/^(why|reason|explanation|علت|توضیح)/i.test(label)){current='reason';if(value)out.reason+=(out.reason?'\n':'')+value}else if(/^(example|مثال)/i.test(label)){current='example';if(value)out.example+=(out.example?'\n':'')+value}else{current='topic';if(value)out.topic+=(out.topic?' ':'')+value}continue}
+    const m=line.match(labelPattern);
+    if(m){
+      const label=m[1].toLowerCase(),value=m[2].trim();
+      if(/^(correct|corrected|correction|شکل|درست)/i.test(label)){
+        current='correct'; if(value)out.correct+=(out.correct?'\n':'')+value;
+      }else if(/^(type|نوع)/i.test(label)){
+        current='type';
+        if(value){
+          const v=value.toLowerCase();
+          if(/colloc|کالوک/.test(v))out.type='collocation';
+          else if(/grammar|گرامر/.test(v))out.type='grammar';
+          else if(/preposition|حرف اضافه/.test(v))out.type='preposition';
+          else if(/article|حروف تعریف/.test(v))out.type='article';
+          else if(/tense|زمان فعل/.test(v))out.type='tense';
+          else if(/word\s*form|شکل واژه/.test(v))out.type='word-form';
+          else if(/word\s*choice|انتخاب واژه/.test(v))out.type='word-choice';
+          else if(/sentence|ساختار جمله/.test(v))out.type='sentence';
+          else out.type='other';
+        }
+      }else if(/^(why|reason|explanation|علت|توضیح)/i.test(label)){
+        current='reason'; if(value)out.reason+=(out.reason?'\n':'')+value;
+      }else if(/^(example|مثال)/i.test(label)){
+        current='example'; if(value)out.example+=(out.example?'\n':'')+value;
+      }else{
+        current='topic'; if(value)out.topic+=(out.topic?' ':'')+value;
+      }
+      continue;
+    }
     if(!line.trim())continue;
-    if(current==='correct'||current==='reason'||current==='example')out[current]+=(out[current]?'\n':'')+line.trim();
+    if(current==='correct'||current==='reason'||current==='example'){
+      out[current]+=(out[current]?'\n':'')+line.trim();
+    }
   }
   return out;
 }
