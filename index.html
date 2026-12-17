@@ -125,6 +125,537 @@ body{background:#f7f8f5;color:#293a36;line-height:1.85}
 .word-import-row.duplicate .word-import-quote{border-right-color:#b7c1b8;background:#f5f7f4}
 @media(max-width:650px){.word-import-fields{grid-template-columns:1fr}.word-import-fields .wide{grid-column:auto}.word-import-bar{align-items:flex-start}.word-import-bar .btn{width:100%}}
 
+/* =====================================
+   FLUENT — DEEP PURPLE DARK THEME
+   ===================================== */
+
+:root {
+  color-scheme: dark;
+
+  --navy: #382447;
+  --navydark: #21182c;
+  --teal: #a987c5;
+  --mint: #34253f;
+
+  --ink: #f0eaf5;
+  --muted: #b4a8bd;
+  --line: #40334c;
+  --white: #21182c;
+  --bg: #17111f;
+
+  --gold: #d5b477;
+  --red: #e18c89;
+
+  --shadow: 0 8px 25px rgba(0,0,0,.20);
+}
+
+/* Main background */
+
+html,
+body,
+.app,
+.main {
+  background: #17111f !important;
+  color: #f0eaf5;
+}
+
+.main {
+  background: #17111f;
+}
+
+/* Sidebar */
+
+.side {
+  background: #21182c !important;
+  color: #eee5f5;
+  border-left: 1px solid #40334c;
+  box-shadow: 5px 0 25px rgba(0,0,0,.12);
+}
+
+.logo strong {
+  color: #f4eafa;
+}
+
+.logo strong span,
+.mobiletop strong span {
+  color: #b996d2;
+}
+
+.logo small,
+.sidelabel {
+  color: #ad9cba;
+}
+
+.nav {
+  color: #c9bbd3;
+}
+
+.nav:hover,
+.nav.active {
+  background: #382747;
+  color: #ffffff;
+}
+
+.nav.active {
+  box-shadow: inset -3px 0 #b996d2;
+}
+
+.nav .sym {
+  background: #34263f;
+  color: #d5c2e2;
+}
+
+.nav.active .sym {
+  background: #50375f;
+}
+
+.side-note {
+  background: #2b2035;
+  border-color: #493653;
+  color: #c1b1cd;
+}
+
+/* Mobile header */
+
+.mobiletop {
+  background: #21182c !important;
+  color: #f2eafa;
+  border-bottom: 1px solid #40334c;
+}
+
+.mobiletop strong {
+  color: #f2eafa;
+}
+
+.mobiletop .btn.ghost {
+  color: #eadff1;
+  border-color: #51405d;
+}
+
+/* Main headings */
+
+.header h1,
+.section-heading h2,
+.panel h2,
+.panel h3,
+.home-welcome h2 {
+  color: #f0eaf5;
+}
+
+.header p,
+.muted,
+.tiny,
+.footer {
+  color: #b4a8bd;
+}
+
+.caps,
+.sectionlead {
+  color: #b996d2;
+}
+
+/* Cards and panels */
+
+.panel,
+.stat,
+.item,
+.quest,
+.sticker,
+.attempt,
+.topic-tile,
+.home-destination,
+.home-note,
+.boxline {
+  background: #21182c !important;
+  border: 1px solid #40334c;
+  color: #eee6f4;
+  box-shadow: var(--shadow);
+}
+
+.stat b {
+  color: #e5d4f0;
+}
+
+.stat small,
+.home-destination small {
+  color: #b4a8bd;
+}
+
+/* Main welcome section */
+
+.hero {
+  background: linear-gradient(120deg,#30203d,#503466);
+  color: #ffffff;
+}
+
+.hero p {
+  color: #d6c5e2;
+}
+
+.home-welcome {
+  background: linear-gradient(115deg,#30203d,#443052);
+  border: 1px solid #544064;
+}
+
+.home-welcome h2 {
+  color: #ffffff;
+}
+
+.home-welcome p {
+  color: #d1c1dc;
+}
+
+.home-welcome-mark {
+  color: #72548a;
+}
+
+.home-metric b {
+  color: #d6bce8;
+}
+
+/* Buttons */
+
+.btn {
+  background: #2b2036;
+  border-color: #51405e;
+  color: #eee5f5;
+}
+
+.btn:hover {
+  background: #382747;
+  border-color: #806394;
+}
+
+.btn.primary {
+  background: #76518f;
+  border-color: #76518f;
+  color: #ffffff;
+}
+
+.btn.primary:hover {
+  background: #8c66a7;
+}
+
+.btn.dark {
+  background: #382447;
+  border-color: #382447;
+  color: #ffffff;
+}
+
+.btn.danger {
+  background: #382226;
+  border-color: #704047;
+  color: #efa4a0;
+}
+
+/* Inputs and forms */
+
+.input,
+select,
+textarea,
+.auth-field input {
+  background: #21182c !important;
+  color: #f0eaf5 !important;
+  border: 1px solid #51405e;
+}
+
+.input::placeholder,
+textarea::placeholder {
+  color: #8f829b;
+}
+
+.input:focus,
+textarea:focus,
+select:focus {
+  border-color: #a987c5;
+  box-shadow: 0 0 0 3px rgba(169,135,197,.15);
+}
+
+.field label,
+.auth-field {
+  color: #d1c1dc;
+}
+
+/* Tags and labels */
+
+.tag {
+  background: #382747;
+  color: #d9c2e8;
+}
+
+.tag.light {
+  background: #30253a;
+  color: #c2b2ce;
+}
+
+.tag.gold {
+  background: #493822;
+  color: #e4c88c;
+}
+
+.tag.red {
+  background: #45272c;
+  color: #efa4a0;
+}
+
+.topstat,
+.countdot {
+  background: #30243b;
+  color: #d3c0e1;
+  border-color: #51405e;
+}
+
+/* Vocabulary */
+
+.famean,
+.flip,
+.hintcard,
+.source-clue,
+.topic-tile:hover {
+  background: #30243b;
+  color: #e0d2e9;
+}
+
+.example {
+  color: #c9bacf;
+  border-right-color: #9471aa;
+}
+
+.bar {
+  background: #40334c;
+}
+
+.bar > div {
+  background: #a987c5;
+}
+
+.check {
+  border-color: #51405e;
+  color: #e4d9ec;
+}
+
+/* Writing Studio */
+
+.writing-tabs {
+  background: #30243b;
+}
+
+.writing-tab {
+  color: #c5b5d0;
+}
+
+.writing-tab.active {
+  background: #76518f;
+  color: white;
+}
+
+.writing-summary > div,
+.writing-form-card,
+.writing-entry,
+.writing-vocab-entry {
+  background: #21182c;
+  border-color: #40334c;
+  color: #eee5f5;
+}
+
+.writing-entry h3,
+.form-intro b,
+.writing-list-heading > b {
+  color: #eee5f5;
+}
+
+.writing-prompt,
+.writing-note,
+.writing-example {
+  background: #30243b;
+  color: #dfd1e8;
+}
+
+.writing-phrase,
+.writing-details summary {
+  color: #c6a6dc;
+}
+
+.writing-empty {
+  background: #21182c;
+  border-color: #51405e;
+  color: #c5b5d0;
+}
+
+.review-overview {
+  background: #30243b;
+  border-color: #51405e;
+  color: #eee5f5;
+}
+
+/* Personal Error Log */
+
+.error-summary > div,
+.error-form,
+.error-entry {
+  background: #21182c;
+  border-color: #40334c;
+  color: #eee5f5;
+}
+
+.error-summary b {
+  color: #c6a6dc;
+}
+
+.error-summary span,
+.error-pair small {
+  color: #b4a8bd;
+}
+
+.error-wrong {
+  background: #3a252e;
+  border-color: #69404b;
+}
+
+.error-right {
+  background: #26312f;
+  border-color: #3f6052;
+}
+
+.error-pair p {
+  color: #f0eaf5;
+}
+
+.error-reason,
+.error-context {
+  background: #30243b;
+  color: #d2c4dc;
+}
+
+.error-empty,
+.noitems {
+  background: #21182c;
+  border-color: #51405e;
+  color: #b4a8bd;
+}
+
+/* Word Comment Import */
+
+.word-import-bar,
+.word-import-preview,
+.word-import-row {
+  background: #2b2036;
+  border-color: #51405e;
+  color: #eee5f5;
+}
+
+.word-import-help {
+  background: #30243b;
+  color: #d2c4dc;
+}
+
+.word-import-help code {
+  background: #443052;
+  color: #eadcf5;
+}
+
+.word-import-quote {
+  background: #3a252e;
+  border-right-color: #d28d83;
+}
+
+/* Account and Login */
+
+.auth-card {
+  background: #21182c;
+  color: #f0eaf5;
+  border: 1px solid #51405e;
+}
+
+.auth-head h2 {
+  color: #f0eaf5;
+}
+
+.auth-head p,
+.auth-help {
+  color: #b4a8bd;
+}
+
+.auth-close {
+  background: #382747;
+  color: white;
+}
+
+.auth-tabs button {
+  background: #30243b;
+  border-color: #51405e;
+  color: #d9cce2;
+}
+
+.auth-tabs button.active {
+  background: #76518f;
+  border-color: #9471aa;
+  color: white;
+}
+
+.auth-userbox {
+  background: #30243b;
+  border-color: #51405e;
+}
+
+.auth-status {
+  background: #263b34;
+  color: #bce0cf;
+}
+
+.auth-status.error {
+  background: #45272c;
+  color: #efa4a0;
+}
+
+.auth-email {
+  color: #d4bde6;
+}
+
+/* Notes, alerts and dividers */
+
+.note,
+.hints,
+.hintcard {
+  background: #30243b;
+  color: #d8cce2;
+}
+
+.warning {
+  background: #403320;
+  border-right-color: #c6a15e;
+  color: #efdbad;
+}
+
+.divider,
+.details,
+.footer {
+  border-color: #40334c;
+}
+
+/* Focus and accessibility */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b996d2;
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+
+* {
+  scrollbar-color: #76518f #21182c;
+  scrollbar-width: thin;
+}
+
+/* Mobile backdrop */
+
+.scrim.open {
+  background: rgba(8,4,13,.78);
+}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#2b1d38">
