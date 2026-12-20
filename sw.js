@@ -1,4 +1,4 @@
-const CACHE_NAME = "fluent-ielts-shell-v10-dark-purple";
+const CACHE_NAME = "fluent-ielts-shell-v17-dusty-blue";
 const SUPABASE_SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"];
 self.addEventListener("install", event => {
