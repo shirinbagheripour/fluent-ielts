@@ -153,270 +153,57 @@ body{background:#f7f8f5;color:#293a36;line-height:1.85}
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("PWA service worker:",e)));}</script>
 <style id="fluent-midnight-aubergine-theme">
-/* Fluent v13 — Midnight black base + deep aubergine cards, restrained purple accents */
-:root {
-  color-scheme: dark;
-  --navy: #100e13;
-  --navydark: #09080c;
-  --teal: #9872bb;
-  --mint: #241d2d;
-  --ink: #f0edf3;
-  --muted: #aaa2b1;
-  --line: #342b3d;
-  --white: #1c1522;
-  --bg: #09090c;
-  --gold: #d2b16f;
-  --red: #df9290;
-  --shadow: 0 8px 24px rgba(0,0,0,.32);
-}
-
-html, body { min-height:100%; background:#09090c !important; color:#f0edf3 !important; }
-body { color-scheme:dark; }
-.app, .main, #main-content { background:#09090c !important; color:#f0edf3 !important; }
-.main { background:#09090c !important; }
-
-/* Sidebar: nearly black. Purple is limited to active navigation and small details. */
-.side {
-  background:linear-gradient(160deg,#0d0b10 0%,#09090d 72%,#0d0a11 100%) !important;
-  color:#e9e4ed !important;
-  border-color:#28222f !important;
-  box-shadow:8px 0 26px rgba(0,0,0,.28) !important;
-}
-.logo strong, .mobiletop strong { color:#f3eff6 !important; }
-.logo strong span, .mobiletop strong span { color:#a987c5 !important; }
-.logo small, .sidelabel { color:#8f8798 !important; }
-.nav { color:#c9c2cf !important; }
-.nav:hover { background:#19151e !important; color:#fff !important; }
-.nav.active { background:#241b2d !important; color:#fff !important; box-shadow:inset -3px 0 #8e6baa !important; }
-.nav .sym { background:#17131b !important; color:#ad93c3 !important; }
-.nav.active .sym { background:#382747 !important; color:#f4eafa !important; }
-.side-note { background:#121015 !important; border-color:#2d2635 !important; color:#a9a1b1 !important; }
-.side-note strong { color:#f0eaf5 !important; }
-
-/* Mobile header */
-.mobiletop { background:#0b0a0e !important; color:#f0edf3 !important; border-bottom:1px solid #29232f !important; box-shadow:0 2px 14px rgba(0,0,0,.28) !important; }
-.mobiletop .btn.ghost { color:#eee7f4 !important; border-color:#393140 !important; }
-.scrim.open { background:rgba(0,0,0,.82) !important; }
-
-/* Typography */
-.header h1, .header h2, .panel h2, .panel h3,
-.section-heading h2, .home-welcome h2, .writing-entry h3,
-.writing-list-heading>b, .form-intro b, .auth-head h2 {
-  color:#f0edf3 !important;
-}
-.header p, .muted, .tiny, .footer, .source, .stat small,
-.item small, .writing-entry small, .writing-summary span,
-.home-destination small, .home-note p, .review-overview p,
-.auth-help, .auth-head p { color:#aaa2b1 !important; }
-.caps, .sectionlead, .writing-details summary { color:#a98bc0 !important; }
-
-/* Main content cards: dark aubergine, not bright purple */
-.panel, .stat, .item, .quest, .sticker, .attempt, .topic-tile,
-.home-destination, .home-note, .home-metric, .writing-summary>div,
-.writing-form-card, .writing-entry, .writing-vocab-entry,
-.error-summary>div, .error-form, .error-entry, .boxline,
-.phrase-card, .type-panel, .pattern-item, .roadstep {
-  background:#1b1521 !important;
-  color:#eeeaf2 !important;
-  border:1px solid #34283d !important;
-  box-shadow:0 6px 20px rgba(0,0,0,.26) !important;
-}
-.panel h2, .panel h3, .item h3 { color:#f0edf3 !important; }
-.item:hover, .topic-tile:hover, .home-destination:hover { border-color:#59446b !important; }
-
-/* Dashboard hero: black/charcoal with only a faint plum tint */
-.home-welcome, .hero {
-  background:linear-gradient(112deg,#111014 0%,#17121b 68%,#1d1524 100%) !important;
-  color:#fff !important;
-  border:1px solid #302638 !important;
-  box-shadow:0 8px 26px rgba(0,0,0,.24) !important;
-}
-.home-welcome h2, .hero h2 { color:#fff !important; }
-.home-welcome p, .hero p { color:#bdb5c5 !important; }
-.home-welcome-mark { color:#403248 !important; }
-.home-welcome-mark span { color:#a98bc0 !important; }
-.home-metric b, .stat b, .stat strong, .stat .num { color:#e4d7ed !important; }
-.section-heading h2 { color:#ece7f0 !important; }
-.home-destination { color:#e9e4ed !important; }
-.home-destination.featured { background:#211927 !important; }
-.destination-icon { background:#2a2031 !important; color:#c0a5d7 !important; }
-.destination-arrow { color:#9b86ab !important; }
-
-/* Buttons: neutral charcoal by default; purple only for primary action */
-.btn { background:#19161d !important; border-color:#39323f !important; color:#eeeaf2 !important; }
-.btn:hover { background:#24202a !important; border-color:#59486a !important; }
-.btn.primary { background:#684783 !important; border-color:#684783 !important; color:#fff !important; }
-.btn.primary:hover { background:#765490 !important; border-color:#765490 !important; }
-.btn.dark { background:#29202f !important; border-color:#403349 !important; color:#fff !important; }
-.btn.danger { background:#302024 !important; border-color:#68404a !important; color:#efa4a0 !important; }
-.tag, .countdot, .topstat { background:#26202c !important; color:#d4c4e1 !important; border-color:#3a3042 !important; }
-.tag.light { background:#1d1922 !important; color:#bcb3c4 !important; }
-.tag.gold { background:#39301f !important; color:#e4c88c !important; }
-.tag.red { background:#382226 !important; color:#efa4a0 !important; }
-.bar { background:#302b36 !important; }
-.bar>div { background:#8b6aa5 !important; }
-.check { background:#17131b !important; color:#e9e3ed !important; border-color:#3a3341 !important; }
-.check input, .word-import-row-head input { accent-color:#8b6aa5 !important; }
-
-/* Vocabulary and examples */
-.item .en, .qtitle, .attempt pre, .error-pair p { color:#eeeaf2 !important; }
-.example, .item .example { color:#c8bfce !important; border-right-color:#705783 !important; }
-.famean, .flip, .hintcard, .source-clue { background:#241c2a !important; color:#e1d8e9 !important; border-color:#3b3045 !important; }
-.flip { border-color:#59456a !important; }
-.qmeta, .qmeta * { color:inherit; }
-
-/* Inputs */
-.input, input, textarea, select, .auth-field input {
-  background:#121015 !important; color:#f0edf3 !important; border-color:#3a3242 !important;
-}
-input::placeholder, textarea::placeholder { color:#898192 !important; }
-input:focus, textarea:focus, select:focus, .input:focus {
-  border-color:#8b6aa5 !important; box-shadow:0 0 0 3px rgba(139,106,165,.13) !important;
-}
-.field label, .auth-field, label { color:#d0c7d7 !important; }
-
-/* Writing Studio: dark aubergine surfaces */
-.writing-tabs { background:#17131b !important; border:1px solid #302738 !important; }
-.writing-tab { color:#c3bacb !important; }
-.writing-tab.active { background:#35263f !important; color:#fff !important; box-shadow:0 1px 5px rgba(0,0,0,.25) !important; }
-.writing-prompt, .writing-note, .writing-example, .writing-empty,
-.writing-details, .review-overview {
-  background:#211a27 !important; color:#ddd5e4 !important; border-color:#3a3042 !important;
-}
-.writing-phrase { color:#e9e0ef !important; }
-.writing-note p, .writing-example p { color:#c9bfce !important; }
-.review-pills span { background:#2a2331 !important; color:#d4c4e1 !important; }
-
-/* Error log: dark neutral cards with muted semantic colors */
-.error-summary b { color:#c5a7d8 !important; }
-.error-summary span, .error-pair small { color:#b4abba !important; }
-.error-wrong { background:#332126 !important; border-color:#60404a !important; }
-.error-right { background:#1e2b25 !important; border-color:#3d5949 !important; }
-.error-reason, .error-context { background:#211a27 !important; color:#d4cbdc !important; }
-.error-empty, .noitems { background:#1b1521 !important; color:#aaa2b1 !important; border-color:#403847 !important; }
-
-/* Word comments import */
-.word-import-bar, .word-import-preview, .word-import-row {
-  background:#1b1521 !important; color:#eeeaf2 !important; border-color:#3a3042 !important;
-}
-.word-import-bar b, .word-import-preview-head strong { color:#eee7f3 !important; }
-.word-import-bar p, .word-import-help { color:#c0b7c8 !important; }
-.word-import-help { background:#211a27 !important; }
-.word-import-help code { background:#302438 !important; color:#eee3f5 !important; }
-.word-import-row-head, .word-import-row-head label { color:#d0c7d7 !important; }
-.word-import-quote { background:#332126 !important; color:#f0eaf2 !important; }
-
-/* Account dialog */
-.auth-backdrop { background:rgba(0,0,0,.84) !important; }
-.auth-card { background:#1b1521 !important; color:#f0edf3 !important; border:1px solid #403448 !important; }
-.auth-head h2 { color:#f0edf3 !important; }
-.auth-head p, .auth-help { color:#aaa2b1 !important; }
-.auth-close { background:#29232f !important; color:#f0edf3 !important; }
-.auth-tabs button { background:#211a27 !important; color:#ded6e5 !important; border-color:#403847 !important; }
-.auth-tabs button.active { background:#49345d !important; color:#fff !important; border-color:#76518f !important; }
-.auth-userbox { background:#211a27 !important; border-color:#403847 !important; }
-.auth-email { color:#c2a8d8 !important; }
-.auth-status { background:#1e2b25 !important; color:#c4e7d3 !important; }
-.auth-status.error { background:#382226 !important; color:#efa4a0 !important; }
-
-/* Alerts, lines, focus and scrollbars */
-.note, .hints { background:#211a27 !important; color:#d8d0e0 !important; border-right-color:#795c90 !important; }
-.warning { background:#39301f !important; color:#efdbad !important; border-right-color:#d2b16f !important; }
-.divider, .details, .footer { border-color:#302b36 !important; }
-button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline:3px solid #9a7ab1 !important; outline-offset:2px;
-}
-* { scrollbar-color:#51405d #101014; scrollbar-width:thin; }
-@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
-
-
-/* v14 — Near-black cards to match the sidebar; purple stays accent-only */
-:root {
-  --white: #101014 !important;
-  --bg: #09090c !important;
-  --line: #28242e !important;
-  --ink: #f0edf3 !important;
-  --muted: #aaa2b1 !important;
-}
-
-/* Main content surfaces: nearly the same depth as the sidebar */
-.panel, .stat, .item, .quest, .sticker, .attempt, .topic-tile,
-.home-destination, .home-note, .home-metric, .writing-summary > div,
-.writing-form-card, .writing-entry, .writing-vocab-entry,
-.error-summary > div, .error-form, .error-entry, .boxline,
-.phrase-card, .type-panel, .pattern-item, .roadstep,
-.word-import-preview, .word-import-row, .word-import-bar {
-  background: #101014 !important;
-  color: #f0edf3 !important;
-  border-color: #292530 !important;
-  box-shadow: 0 6px 20px rgba(0,0,0,.30) !important;
-}
-
-/* Inner panels and secondary blocks stay charcoal, not plum */
-.home-destination.featured,
-.destination-icon,
-.famean, .flip, .hintcard, .source-clue,
-.writing-prompt, .writing-note, .writing-example,
-.writing-empty, .writing-details, .review-overview,
-.error-reason, .error-context, .word-import-help,
-.auth-userbox, .review-pills span, .note, .hints,
-.writing-tabs, .word-import-help code {
-  background: #15151a !important;
-  color: #ddd8e4 !important;
-  border-color: #302c36 !important;
-}
-
-/* Fields use the deepest surface for clear separation */
-.input, input, textarea, select, .auth-field input {
-  background: #0e0e12 !important;
-  color: #f0edf3 !important;
-  border-color: #302c36 !important;
-}
-input::placeholder, textarea::placeholder { color: #88818f !important; }
-
-/* Cards' text remains readable */
-.panel h2, .panel h3, .item h3, .writing-entry h3,
-.writing-list-heading > b, .form-intro b,
-.home-destination b, .home-note b,
-.section-heading h2 {
-  color: #eeeaf2 !important;
-}
-.header p, .muted, .tiny, .source, .stat small,
-.item small, .writing-entry small, .writing-summary span,
-.home-destination small, .home-note p, .review-overview p,
-.word-import-bar p, .word-import-row-head {
-  color: #aaa3b1 !important;
-}
-.example, .item .example { color: #c9c4cf !important; }
-.stat b, .stat strong, .stat .num,
-.home-metric b, .writing-summary b,
-.error-summary b { color: #e4d7ed !important; }
-
-/* Purple is reserved for selected states and primary actions */
-.nav.active { background: #201b27 !important; }
-.nav.active .sym { background: #382747 !important; }
-.btn.primary, .writing-tab.active,
-.auth-tabs button.active { background: #684783 !important; border-color: #684783 !important; color: #fff !important; }
-.caps, .sectionlead, .writing-details summary { color: #a98bc0 !important; }
-.bar > div { background: #806494 !important; }
-.check input, .word-import-row-head input { accent-color: #806494 !important; }
-
-/* Keep error meaning visible while maintaining dark surfaces */
-.error-wrong { background: #21171b !important; border-color: #51353f !important; }
-.error-right { background: #151d19 !important; border-color: #344a3d !important; }
-.word-import-quote { background: #21171b !important; color: #eee7ef !important; }
-
-/* Sidebar remains the darkest reference surface */
-.side { background: linear-gradient(160deg,#0d0b10 0%,#09090d 72%,#0d0a11 100%) !important; }
-.mobiletop { background: #0d0b10 !important; }
-
-
+/* Fluent blue night: deep navy surfaces and restrained sky-blue accents */
+:root{color-scheme:dark;--navy:#142b40;--navydark:#0b1a29;--teal:#78add4;--mint:#1b3044;--ink:#e8f0f7;--muted:#a6b7c7;--line:#2b4054;--white:#172a3d;--bg:#101e2d;--gold:#d8b878;--red:#e49a96;--shadow:0 8px 24px rgba(0,0,0,.25)}
+html,body{min-height:100%;background:#101e2d!important;color:#e8f0f7!important;color-scheme:dark}
+.app,.main,#main-content{background:#101e2d!important;color:#e8f0f7!important}
+.side{background:linear-gradient(160deg,#183650 0%,#10263a 70%,#0b1c2c 100%)!important;color:#e8f2fa!important;border-color:#29445d!important}
+.logo strong,.mobiletop strong{color:#f1f6fb!important}.logo strong span,.mobiletop strong span{color:#91c4e8!important}.logo small,.sidelabel{color:#9cb8ce!important}
+.nav{color:#c4d5e4!important}.nav:hover,.nav.active{background:#294965!important;color:#fff!important}.nav.active{box-shadow:inset -3px 0 #8fc5eb!important}.nav .sym{background:#ffffff12!important;color:#b9d5e9!important}.nav.active .sym{background:#ffffff20!important}
+.side-note{background:#ffffff0b!important;border-color:#ffffff20!important;color:#b8cad9!important}.side-note strong{color:#fff!important}
+.panel,.stat,.item,.quest,.sticker,.attempt,.topic-tile,.home-destination,.home-note,.home-metric,.writing-summary>div,.writing-form-card,.writing-entry,.writing-vocab-entry,.error-summary>div,.error-form,.error-entry,.boxline,.phrase-card,.type-panel,.pattern-item,.roadstep,.word-import-preview,.word-import-row,.word-import-bar{background:#172a3d!important;color:#e8f0f7!important;border-color:#2b435a!important;box-shadow:0 6px 20px rgba(0,0,0,.18)!important}
+.panel h2,.panel h3,.item h3,.writing-entry h3,.writing-list-heading>b,.form-intro b,.home-destination b,.home-note b,.section-heading h2,.header h1{color:#edf5fb!important}
+.header p,.muted,.tiny,.source,.stat small,.item small,.writing-entry small,.writing-summary span,.home-destination small,.home-note p,.review-overview p,.word-import-bar p,.word-import-row-head{color:#a8bbcc!important}
+.hero,.home-welcome{background:linear-gradient(112deg,#234966,#315f80 58%,#3e7293)!important;color:#fff!important;border:1px solid #426c8b!important}.hero p,.home-welcome p{color:#d1e2ef!important}.hero:after{color:#d8e9f5!important}.home-welcome h2{color:#fff!important}.home-welcome-mark{color:#8fb5d0!important}.home-welcome-mark span{color:#c1d9eb!important}
+.btn{background:#20384f!important;border-color:#38536c!important;color:#e8f2fa!important}.btn:hover{background:#2a4863!important;border-color:#52718d!important}.btn.primary,.writing-tab.active,.auth-tabs button.active{background:#39739c!important;border-color:#39739c!important;color:#fff!important}.btn.primary:hover{background:#4787b3!important}.btn.dark{background:#29445e!important;border-color:#3b5a76!important;color:#fff!important}.btn.danger{background:#38252b!important;border-color:#68404a!important;color:#f0aaa5!important}
+.tag,.countdot,.topstat{background:#233c54!important;color:#c5dced!important;border-color:#38546d!important}.tag.light{background:#1c3044!important;color:#b8c8d7!important}.tag.gold{background:#3c3425!important;color:#e6d09c!important}.tag.red{background:#38252b!important;color:#efaaa5!important}
+.input,input,textarea,select,.auth-field input{background:#102236!important;color:#edf4fa!important;border-color:#38516a!important}.input::placeholder,input::placeholder,textarea::placeholder{color:#8da3b8!important}.input:focus,input:focus,textarea:focus,select:focus{border-color:#80b9e1!important;box-shadow:0 0 0 3px rgba(128,185,225,.14)!important}.field label,label{color:#c3d2df!important}
+.famean,.flip,.hintcard,.source-clue,.writing-prompt,.writing-note,.writing-example,.writing-empty,.writing-details,.review-overview,.error-reason,.error-context,.word-import-help,.auth-userbox,.review-pills span,.note,.hints,.writing-tabs,.word-import-help code,.home-destination.featured,.destination-icon{background:#1d3349!important;color:#d5e3ee!important;border-color:#344e67!important}
+.example,.item .example{color:#c1d1df!important;border-right-color:#6f9fc3!important}.writing-phrase{color:#e6f1f8!important}.writing-note p,.writing-example p{color:#c3d3e0!important}.review-pills span{background:#263f57!important;color:#d5e5f1!important}
+.nav.active{background:#294965!important}.caps,.sectionlead,.writing-details summary{color:#8dbce0!important}.bar{background:#2b4054!important}.bar>div{background:#6da8d1!important}.check{background:#192e42!important;color:#dce8f2!important;border-color:#344c64!important}.check input,.word-import-row-head input{accent-color:#6da8d1!important}
+.error-summary b{color:#a8d0ed!important}.error-summary span,.error-pair small{color:#b5c5d3!important}.error-wrong{background:#38252b!important;border-color:#68404a!important}.error-right{background:#1c342f!important;border-color:#365b50!important}.error-empty,.noitems{background:#172a3d!important;color:#aebdca!important;border-color:#38516a!important}
+.word-import-bar b,.word-import-preview-head strong{color:#e9f2f8!important}.word-import-bar p,.word-import-help{color:#b8c9d8!important}.word-import-quote{background:#38252b!important;color:#f1e9ed!important}
+.auth-backdrop{background:rgba(2,9,16,.84)!important}.auth-card{background:#172a3d!important;color:#eaf2f8!important;border-color:#38516a!important}.auth-head h2{color:#f0f6fb!important}.auth-head p,.auth-help{color:#aabccb!important}.auth-close{background:#29445e!important;color:#fff!important}.auth-tabs button{background:#20384f!important;color:#dce8f2!important;border-color:#38516a!important}.auth-email{color:#9bc9e8!important}.auth-status{background:#1c342f!important;color:#c4e7d3!important}.auth-status.error{background:#38252b!important;color:#efaaa5!important}
+.mobiletop{background:#142b40!important;color:#eef5fa!important;border-color:#29445d!important}.mobiletop .btn.ghost{color:#eaf2f8!important;border-color:#45627a!important}.footer,.divider,.details{border-color:#2b4054!important;color:#91a6b8!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #91c6e9!important;outline-offset:2px}*{scrollbar-color:#456681 #102033;scrollbar-width:thin}
+@media(max-width:1000px){.side{background:linear-gradient(160deg,#183650,#10263a 70%,#0b1c2c)!important}}
 </style>
 <style id="fluent-theme-toggle-style">
 .theme-toggle{background:var(--white);color:var(--ink);border:1px solid var(--line);white-space:nowrap;min-height:39px;padding:8px 12px}
 .theme-toggle:hover{filter:brightness(.96)}
 @media(max-width:600px){.theme-toggle{font-size:10px;padding:7px 9px}}
 </style>
+<style id="fluent-blue-light-theme">
+/* Fluent blue daylight: pale blue workspace, navy sidebar, blue hero */
+html[data-fluent-theme="light"]{color-scheme:light}
+html[data-fluent-theme="light"] body,html[data-fluent-theme="light"] .app,html[data-fluent-theme="light"] .main,html[data-fluent-theme="light"] #main-content{background:#edf2f7!important;color:#263b4e!important}
+html[data-fluent-theme="light"]{--navy:#294b67;--navydark:#1e3a53;--teal:#477fa7;--mint:#e7eff6;--ink:#263b4e;--muted:#718397;--line:#d9e3ec;--white:#fff;--bg:#edf2f7;--gold:#b58a4a;--red:#ad5f58;--shadow:0 4px 18px rgba(37,61,80,.055)}
+html[data-fluent-theme="light"] .side{background:linear-gradient(160deg,#315875,#244761 70%,#1b3850)!important;color:#eef5fa!important;border-color:#d7e1e9!important;box-shadow:none!important}
+html[data-fluent-theme="light"] .logo strong,html[data-fluent-theme="light"] .mobiletop strong{color:#fff!important}html[data-fluent-theme="light"] .logo strong span,html[data-fluent-theme="light"] .mobiletop strong span{color:#a9d3ee!important}html[data-fluent-theme="light"] .logo small,html[data-fluent-theme="light"] .sidelabel{color:#b9d0e1!important}
+html[data-fluent-theme="light"] .nav{color:#e0ebf3!important}html[data-fluent-theme="light"] .nav:hover,html[data-fluent-theme="light"] .nav.active{background:#456b89!important;color:#fff!important}html[data-fluent-theme="light"] .nav.active{box-shadow:inset -3px 0 #a7d5f2!important}html[data-fluent-theme="light"] .nav .sym{background:#ffffff18!important;color:#e0edf6!important}html[data-fluent-theme="light"] .side-note{background:#ffffff0d!important;border-color:#ffffff25!important;color:#c6d8e6!important}html[data-fluent-theme="light"] .side-note strong{color:#fff!important}
+html[data-fluent-theme="light"] .panel,html[data-fluent-theme="light"] .stat,html[data-fluent-theme="light"] .item,html[data-fluent-theme="light"] .quest,html[data-fluent-theme="light"] .sticker,html[data-fluent-theme="light"] .attempt,html[data-fluent-theme="light"] .topic-tile,html[data-fluent-theme="light"] .home-destination,html[data-fluent-theme="light"] .home-note,html[data-fluent-theme="light"] .home-metric,html[data-fluent-theme="light"] .writing-summary>div,html[data-fluent-theme="light"] .writing-form-card,html[data-fluent-theme="light"] .writing-entry,html[data-fluent-theme="light"] .writing-vocab-entry,html[data-fluent-theme="light"] .error-summary>div,html[data-fluent-theme="light"] .error-form,html[data-fluent-theme="light"] .error-entry,html[data-fluent-theme="light"] .boxline,html[data-fluent-theme="light"] .phrase-card,html[data-fluent-theme="light"] .type-panel,html[data-fluent-theme="light"] .pattern-item,html[data-fluent-theme="light"] .roadstep,html[data-fluent-theme="light"] .word-import-preview,html[data-fluent-theme="light"] .word-import-row,html[data-fluent-theme="light"] .word-import-bar{background:#fff!important;color:#2b4053!important;border-color:#dce5ed!important;box-shadow:0 4px 16px rgba(35,61,84,.045)!important}
+html[data-fluent-theme="light"] .header h1,html[data-fluent-theme="light"] .panel h2,html[data-fluent-theme="light"] .panel h3,html[data-fluent-theme="light"] .item h3,html[data-fluent-theme="light"] .writing-entry h3,html[data-fluent-theme="light"] .writing-list-heading>b,html[data-fluent-theme="light"] .form-intro b,html[data-fluent-theme="light"] .home-destination b,html[data-fluent-theme="light"] .home-note b,html[data-fluent-theme="light"] .section-heading h2{color:#263f55!important}
+html[data-fluent-theme="light"] .header p,html[data-fluent-theme="light"] .muted,html[data-fluent-theme="light"] .tiny,html[data-fluent-theme="light"] .source,html[data-fluent-theme="light"] .stat small,html[data-fluent-theme="light"] .item small,html[data-fluent-theme="light"] .writing-entry small,html[data-fluent-theme="light"] .writing-summary span,html[data-fluent-theme="light"] .home-destination small,html[data-fluent-theme="light"] .home-note p,html[data-fluent-theme="light"] .review-overview p{color:#718397!important}
+html[data-fluent-theme="light"] .hero,html[data-fluent-theme="light"] .home-welcome{background:linear-gradient(112deg,#315875,#426f91 58%,#527fa0)!important;color:#fff!important;border:1px solid #d5e2ec!important}html[data-fluent-theme="light"] .hero p,html[data-fluent-theme="light"] .home-welcome p{color:#e0edf6!important}html[data-fluent-theme="light"] .home-welcome h2{color:#fff!important}html[data-fluent-theme="light"] .home-welcome-mark{color:#a9c7dc!important}html[data-fluent-theme="light"] .home-welcome-mark span{color:#d0e2ef!important}
+html[data-fluent-theme="light"] .btn{background:#fff!important;border-color:#d4e0e9!important;color:#344f66!important}html[data-fluent-theme="light"] .btn:hover{background:#f2f6fa!important}html[data-fluent-theme="light"] .btn.primary,html[data-fluent-theme="light"] .writing-tab.active,html[data-fluent-theme="light"] .auth-tabs button.active{background:#477fa7!important;border-color:#477fa7!important;color:#fff!important}html[data-fluent-theme="light"] .btn.dark{background:#e1ebf3!important;border-color:#d0dce7!important;color:#31536e!important}
+html[data-fluent-theme="light"] .tag,html[data-fluent-theme="light"] .countdot,html[data-fluent-theme="light"] .topstat{background:#e7eff6!important;color:#426b8b!important;border-color:#d6e2ec!important}html[data-fluent-theme="light"] .tag.light{background:#f1f5f8!important;color:#75889a!important}
+html[data-fluent-theme="light"] .input,html[data-fluent-theme="light"] input,html[data-fluent-theme="light"] textarea,html[data-fluent-theme="light"] select,html[data-fluent-theme="light"] .auth-field input{background:#fff!important;color:#263b4e!important;border-color:#d4e0e9!important}html[data-fluent-theme="light"] .input:focus,html[data-fluent-theme="light"] input:focus,html[data-fluent-theme="light"] textarea:focus,html[data-fluent-theme="light"] select:focus{border-color:#75a8cd!important;box-shadow:0 0 0 3px rgba(117,168,205,.14)!important}
+html[data-fluent-theme="light"] .famean,html[data-fluent-theme="light"] .flip,html[data-fluent-theme="light"] .hintcard,html[data-fluent-theme="light"] .source-clue,html[data-fluent-theme="light"] .writing-prompt,html[data-fluent-theme="light"] .writing-note,html[data-fluent-theme="light"] .writing-example,html[data-fluent-theme="light"] .writing-empty,html[data-fluent-theme="light"] .writing-details,html[data-fluent-theme="light"] .review-overview,html[data-fluent-theme="light"] .review-pills span,html[data-fluent-theme="light"] .note,html[data-fluent-theme="light"] .hints,html[data-fluent-theme="light"] .writing-tabs,html[data-fluent-theme="light"] .home-destination.featured,html[data-fluent-theme="light"] .destination-icon{background:#edf3f8!important;color:#49657d!important;border-color:#dbe5ed!important}
+html[data-fluent-theme="light"] .caps,html[data-fluent-theme="light"] .sectionlead,html[data-fluent-theme="light"] .writing-details summary{color:#527f9f!important}html[data-fluent-theme="light"] .stat b,html[data-fluent-theme="light"] .home-metric b,html[data-fluent-theme="light"] .writing-summary b{color:#345d7b!important}html[data-fluent-theme="light"] .bar{background:#dfe8ef!important}html[data-fluent-theme="light"] .bar>div{background:#5f94b8!important}html[data-fluent-theme="light"] .check input{accent-color:#477fa7!important}
+html[data-fluent-theme="light"] .mobiletop{background:#315875!important;color:#fff!important;border-color:#315875!important}html[data-fluent-theme="light"] .mobiletop .btn.ghost{color:#fff!important;border-color:#9bb8ce!important}html[data-fluent-theme="light"] .footer{border-color:#d9e3ec!important;color:#8293a3!important}
+@media(max-width:1000px){html[data-fluent-theme="light"] .side{background:linear-gradient(160deg,#315875,#244761 70%,#1b3850)!important}}
+</style>
+
 </head><body>
 <div class="mobiletop"><button class="btn ghost" id="open-menu" aria-label="منو">☰ منو</button><strong>Fluent<span>.</span></strong><small>MY IELTS SPACE</small></div><div class="scrim" id="scrim"></div>
 <div class="app"><aside class="side" id="side"><div class="logo"><strong>Fluent<span>.</span></strong><small>YOUR PERSONAL IELTS SPACE</small></div>
@@ -491,7 +278,7 @@ function applyFluentTheme(theme, persist=true){
   document.documentElement.dataset.fluentTheme=chosen;
   document.documentElement.style.colorScheme=chosen;
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',chosen==='dark'?'#09090c':'#f7f8f5');
+  if(meta)meta.setAttribute('content',chosen==='dark'?'#101e2d':'#edf2f7');
   const button=document.getElementById('theme-toggle');
   if(button){button.textContent=chosen==='dark'?'☀️ تم روشن':'🌙 تم تاریک';button.setAttribute('aria-label',chosen==='dark'?'تغییر به تم روشن':'تغییر به تم تاریک');button.title=chosen==='dark'?'تغییر به تم روشن':'تغییر به تم تاریک';}
   if(persist){try{localStorage.setItem(FLUENT_THEME_KEY,chosen)}catch(e){}}
